@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote Casting Program - S M Shetty High School & Jr. College</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 1s ease-out;
+        }
+
+        .logo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px;
+            background: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            animation: rotate 20s linear infinite;
+        }
+
+        .logo img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+        }
+
+        .main-title {
+            font-size: 3.5rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+            font-weight: bold;
+        }
+
+        .subtitle {
+            font-size: 1.8rem;
+            color: #f0f8ff;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            margin-bottom: 10px;
+        }
+
+        .college-name {
+            font-size: 1.4rem;
+            color: #ffd700;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+            font-style: italic;
+        }
+
+        .card-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 50px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            transition: all 0.3s ease;
+            animation: fadeInUp 1s ease-out;
+            backdrop-filter: blur(10px);
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.3);
+        }
+
+        .card-icon {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #667eea;
+        }
+
+        .card-title {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .card-description {
+            font-size: 1.1rem;
+            color: #666;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+
+        .btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 25px rgba(102, 126, 234, 0.4);
+        }
+
+        .floating-shapes {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .shape:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .shape:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 60%;
+            right: 10%;
+            animation-delay: 2s;
+        }
+
+        .shape:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            top: 80%;
+            left: 30%;
+            animation-delay: 4s;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .admin-panel, .voting-panel, .results-panel {
+            display: none;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px;
+            margin-top: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            backdrop-filter: blur(10px);
+        }
+
+        .class-selection {
+            margin-bottom: 30px;
+        }
+
+        .class-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .class-btn {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+        }
+
+        .class-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(79, 172, 254, 0.4);
+        }
+
+        .voting-section {
+            display: none;
+            margin-top: 30px;
+        }
+
+        .position-section {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 20px;
+        }
+
+        .candidate-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin: 15px 0;
+        }
+
+        .candidate-btn {
+            background: white;
+            border: 2px solid #e9ecef;
+            padding: 15px;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: bold;
+        }
+
+        .candidate-btn:hover {
+            border-color: #667eea;
+            background: #f8f9ff;
+        }
+
+        .candidate-btn.selected {
+            background: #667eea;
+            color: white;
+            border-color: #667eea;
+        }
+
+        .stream-sections {
+            margin: 30px 0;
+        }
+
+        .stream-section {
+            margin-bottom: 50px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #e8f2ff 100%);
+            border-radius: 20px;
+            padding: 30px;
+            border-left: 8px solid #667eea;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.1);
+        }
+
+        .stream-title {
+            font-size: 2rem;
+            color: #667eea;
+            text-align: center;
+            margin-bottom: 30px;
+            font-weight: bold;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.1);
+        }
+
+        .stream-results {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+        }
+
+        .class-result-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.1);
+            border: 2px solid #e9ecef;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .class-result-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+        }
+
+        .class-result-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .class-name {
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: #333;
+            margin-bottom: 20px;
+            text-align: center;
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 8px;
+        }
+
+        .position-result {
+            margin-bottom: 20px;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+        }
+
+        .position-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .winner-info {
+            background: linear-gradient(45deg, #28a745, #20c997);
+            color: white;
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .winner-name {
+            font-size: 1.1rem;
+        }
+
+        .winner-votes {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 10px;
+            border-radius: 15px;
+            font-size: 0.9rem;
+        }
+
+        .vote-breakdown {
+            font-size: 0.9rem;
+            color: #666;
+            background: white;
+            padding: 10px;
+            border-radius: 6px;
+            border: 1px solid #e9ecef;
+        }
+
+        .no-votes {
+            color: #dc3545;
+            font-style: italic;
+            text-align: center;
+            padding: 15px;
+            background: #f8d7da;
+            border-radius: 8px;
+            border: 1px solid #f5c6cb;
+        }
+
+        .total-votes {
+            text-align: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        .winner {
+            color: #28a745;
+            font-weight: bold;
+            font-size: 1.1rem;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            margin-right: 10px;
+        }
+
+        .password-input {
+            display: none;
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            z-index: 1000;
+        }
+
+        .overlay {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+        }
+
+        .management-section {
+            background: #fff3cd;
+            border-radius: 15px;
+            padding: 20px;
+            margin: 20px 0;
+            border-left: 5px solid #ffc107;
+        }
+
+        .candidate-management {
+            display: none;
+        }
+
+        .candidate-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: white;
+            margin: 5px 0;
+            border-radius: 8px;
+            border: 1px solid #dee2e6;
+        }
+
+        .remove-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.5rem;
+            }
+            .subtitle {
+                font-size: 1.4rem;
+            }
+            .college-name {
+                font-size: 1.1rem;
+            }
+            .card {
+                padding: 25px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape"></div>
+        <div class="shape"></div>
+        <div class="shape"></div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <div class="logo">
+                <img src="\images\main-logo.png" alt="College Logo">
+            </div>
+            <h1 class="main-title">Vote Casting Program</h1>
+            <h2 class="subtitle">Student Leadership Elections</h2>
+            <p class="college-name">S M Shetty High School & Jr. College</p>
+        </div>
+
+        <div id="main-page">
+            <div class="card-container">
+                <div class="card">
+                    <div class="card-icon">🗳️</div>
+                    <h3 class="card-title">Cast Vote</h3>
+                    <p class="card-description">Students can vote for Class Representative (CR) and Lab Representative (LR) for their respective classes</p>
+                    <button class="btn" onclick="showVotingPanel()">Start Voting</button>
+                </div>
+
+                <div class="card">
+                    <div class="card-icon">👩‍🏫</div>
+                    <h3 class="card-title">Admin Panel</h3>
+                    <p class="card-description">Teachers can manage candidates, view results, and reset votes. Secure access required.</p>
+                    <button class="btn" onclick="showAdminPanel()">Admin Login</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Voting Panel -->
+        <div id="voting-panel" class="voting-panel">
+            <h2>🗳️ Student Voting Portal</h2>
+            <div class="class-selection">
+                <h3>Select Your Class:</h3>
+                <div class="class-grid">
+                    <button class="class-btn" onclick="selectClass('Computer Science A', 'science')">Computer Science A</button>
+                    <button class="class-btn" onclick="selectClass('Computer Science B', 'science')">Computer Science B</button>
+                    <button class="class-btn" onclick="selectClass('Biology A', 'science')">Biology A</button>
+                    <button class="class-btn" onclick="selectClass('Biology B', 'science')">Biology B</button>
+                    <button class="class-btn" onclick="selectClass('Hindi IT', 'science')">Hindi IT</button>
+                    <button class="class-btn" onclick="selectClass('Hindi SP A', 'commerce')">Hindi SP A</button>
+                    <button class="class-btn" onclick="selectClass('Hindi SP B', 'commerce')">Hindi SP B</button>
+                    <button class="class-btn" onclick="selectClass('IT SP A', 'commerce')">IT SP A</button>
+                    <button class="class-btn" onclick="selectClass('IT SP B', 'commerce')">IT SP B</button>
+                    <button class="class-btn" onclick="selectClass('Arts', 'arts')">Arts</button>
+                </div>
+            </div>
+
+            <div id="voting-section" class="voting-section">
+                <h3 id="selected-class-name"></h3>
+                
+                <div class="position-section">
+                    <h4>🎓 Vote for Class Representative (CR)</h4>
+                    <div id="cr-candidates" class="candidate-list"></div>
+                </div>
+
+                <div class="position-section">
+                    <h4>🔬 Vote for Lab Representative (LR)</h4>
+                    <div id="lr-candidates" class="candidate-list"></div>
+                </div>
+
+                <button class="btn" onclick="submitVote()">Submit Vote</button>
+                <button class="btn back-btn" onclick="backToMain()">Back</button>
+            </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div id="admin-panel" class="admin-panel">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px;">
+                <h2>👩‍🏫 Teacher Admin Panel</h2>
+                <button class="btn" onclick="showPasswordPrompt()">View Results</button>
+            </div>
+
+            <div class="management-section">
+                <h3>📊 Candidate Management</h3>
+                <p style="color: #856404; margin-bottom: 15px; font-weight: bold;">
+                    ✨ Click on any class below to ADD or REMOVE candidates for that class!
+                </p>
+                <div class="class-selection">
+                    <h4>Select Class to Manage Candidates:</h4>
+                    <div class="class-grid">
+                        <button class="class-btn" onclick="manageCandidates('Computer Science A')" style="position: relative;">
+                            Computer Science A
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('Computer Science B')" style="position: relative;">
+                            Computer Science B
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('Biology A')" style="position: relative;">
+                            Biology A
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('Biology B')" style="position: relative;">
+                            Biology B
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('Hindi IT')" style="position: relative;">
+                            Hindi IT
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('Hindi SP A')" style="position: relative;">
+                            Hindi SP A
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('Hindi SP B')" style="position: relative;">
+                            Hindi SP B
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('IT SP A')" style="position: relative;">
+                            IT SP A
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('IT SP B')" style="position: relative;">
+                            IT SP B
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                        <button class="class-btn" onclick="manageCandidates('Arts')" style="position: relative;">
+                            Arts
+                            <span style="font-size: 0.8rem; display: block; margin-top: 5px;">Click to manage candidates</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div id="candidate-management" class="candidate-management">
+                    <h4 id="managing-class-name" style="color: #667eea; border-bottom: 2px solid #667eea; padding-bottom: 10px; margin-bottom: 20px;"></h4>
+                    
+                    <div style="background: #e8f5e8; padding: 20px; border-radius: 10px; margin: 20px 0; border-left: 5px solid #28a745;">
+                        <h5 style="color: #155724; margin-bottom: 15px;">➕ Add New Candidate:</h5>
+                        <div style="display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+                            <input type="text" id="new-candidate-name" placeholder="Enter candidate name" style="padding: 12px; border-radius: 8px; border: 2px solid #28a745; flex: 1; min-width: 200px; font-size: 1rem;">
+                            <select id="candidate-position" style="padding: 12px; border-radius: 8px; border: 2px solid #28a745; font-size: 1rem;">
+                                <option value="CR">Class Representative (CR)</option>
+                                <option value="LR">Lab Representative (LR)</option>
+                            </select>
+                            <button class="btn" onclick="addCandidate()" style="background: #28a745; padding: 12px 25px; font-size: 1rem; white-space: nowrap;">➕ Add Candidate</button>
+                        </div>
+                    </div>
+
+                    <div id="current-candidates" style="background: #f8f9fa; padding: 20px; border-radius: 10px; border-left: 5px solid #ffc107;">
+                        <h5 style="color: #856404; margin-bottom: 15px;">👥 Current Candidates (Click "Remove" to delete):</h5>
+                        <div id="cr-list" style="margin-bottom: 20px;"></div>
+                        <div id="lr-list"></div>
+                    </div>
+
+                    <div style="margin-top: 20px; text-align: center;">
+                        <button class="btn" onclick="resetVotes()" style="background: #dc3545; padding: 15px 30px; font-size: 1.1rem;">🔄 Reset All Votes for This Class</button>
+                    </div>
+                </div>
+            </div>
+
+            <button class="btn back-btn" onclick="backToMain()">Back to Main</button>
+        </div>
+
+        <!-- Results Panel -->
+        <div id="results-panel" class="results-panel">
+            <div style="text-align: center; margin-bottom: 40px;">
+                <h2 style="color: #667eea; font-size: 2.5rem; margin-bottom: 10px;">🏆 Election Results</h2>
+                <p style="color: #666; font-size: 1.2rem;">S M Shetty High School & Jr. College - Student Leadership Elections</p>
+                <div style="background: linear-gradient(45deg, #667eea, #764ba2); color: white; padding: 15px; border-radius: 10px; margin: 20px 0; font-weight: bold;">
+                    📊 Winners and Vote Summary for All Classes
+                </div>
+            </div>
+
+            <div class="stream-sections">
+                <!-- Science Stream -->
+                <div class="stream-section">
+                    <h3 class="stream-title">🔬 Science Stream</h3>
+                    <div id="science-results" class="stream-results"></div>
+                </div>
+
+                <!-- Commerce Stream -->
+                <div class="stream-section">
+                    <h3 class="stream-title">💼 Commerce Stream</h3>
+                    <div id="commerce-results" class="stream-results"></div>
+                </div>
+
+                <!-- Arts Stream -->
+                <div class="stream-section">
+                    <h3 class="stream-title">🎨 Arts Stream</h3>
+                    <div id="arts-results" class="stream-results"></div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 40px;">
+                <button class="btn back-btn" onclick="backToAdmin()" style="padding: 15px 30px; font-size: 1.1rem;">← Back to Admin Panel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Login Modal -->
+    <div id="admin-login-overlay" class="overlay"></div>
+    <div id="admin-login-modal" class="password-input">
+        <h3>🔐 Admin Login</h3>
+        <p style="color: #666; margin-bottom: 20px;">Please enter your admin credentials</p>
+        <div style="margin-bottom: 15px;">
+            <input type="text" id="admin-username" placeholder="Username" style="padding: 15px; margin: 5px 0; width: 100%; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem;">
+        </div>
+        <div style="margin-bottom: 20px;">
+            <input type="password" id="admin-login-password" placeholder="Password" style="padding: 15px; margin: 5px 0; width: 100%; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem;">
+        </div>
+        <div style="display: flex; gap: 10px;">
+            <button class="btn" onclick="checkAdminLogin()" style="flex: 1;">🔑 Login</button>
+            <button class="btn back-btn" onclick="closeAdminLoginModal()" style="flex: 1;">Cancel</button>
+        </div>
+        <div style="margin-top: 15px; padding: 10px; background: #e8f4fd; border-radius: 8px; font-size: 0.9rem; color: #0c5460;">
+            <strong>Demo Credentials:</strong><br>
+            Username: <code>teacher</code><br>
+            Password: <code>smshetty2024</code>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div id="overlay" class="overlay"></div>
+    <div id="password-modal" class="password-input">
+        <h3>🔒 Enter Results Password</h3>
+        <p style="color: #666; margin-bottom: 15px;">Enter password to view election results</p>
+        <input type="password" id="admin-password" placeholder="Results Password" style="padding: 15px; margin: 10px 0; width: 100%; border-radius: 8px; border: 1px solid #ddd; font-size: 1rem;">
+        <div style="display: flex; gap: 10px;">
+            <button class="btn" onclick="checkPassword()" style="flex: 1;">View Results</button>
+            <button class="btn back-btn" onclick="closePasswordModal()" style="flex: 1;">Cancel</button>
+        </div>
+        <div style="margin-top: 15px; padding: 10px; background: #fff3cd; border-radius: 8px; font-size: 0.9rem; color: #856404;">
+            <strong>Results Password:</strong> <code>results123</code>
+        </div>
+    </div>
+
+    <script>
+        // Initialize data structure
+        let voteData = {};
+        let candidates = {};
+        // Admin credentials
+        const ADMIN_USERNAME = "teacher";
+        const ADMIN_PASSWORD_LOGIN = "smshetty2024";
+        const RESULTS_PASSWORD = "results123";
+        let selectedClass = "";
+        let selectedCR = "";
+        let selectedLR = "";
+        let managingClass = "";
+
+        // Initialize classes
+        const classes = [
+            'Computer Science A', 'Computer Science B', 'Biology A', 'Biology B', 'Hindi IT',
+            'Hindi SP A', 'Hindi SP B', 'IT SP A', 'IT SP B', 'Arts'
+        ];
+
+        // Initialize default candidates and vote data
+        function initializeData() {
+            classes.forEach(className => {
+                if (!candidates[className]) {
+                    candidates[className] = {
+                        CR: [`${className} CR Candidate 1`, `${className} CR Candidate 2`, `${className} CR Candidate 3`],
+                        LR: [`${className} LR Candidate 1`, `${className} LR Candidate 2`, `${className} LR Candidate 3`]
+                    };
+                }
+                if (!voteData[className]) {
+                    voteData[className] = { CR: {}, LR: {} };
+                    // Initialize vote counts
+                    candidates[className].CR.forEach(candidate => {
+                        voteData[className].CR[candidate] = 0;
+                    });
+                    candidates[className].LR.forEach(candidate => {
+                        voteData[className].LR[candidate] = 0;
+                    });
+                }
+            });
+        }
+
+        // Initialize on page load
+        initializeData();
+
+        function showVotingPanel() {
+            document.getElementById('main-page').style.display = 'none';
+            document.getElementById('voting-panel').style.display = 'block';
+        }
+
+        function showAdminPanel() {
+            showAdminLoginPrompt();
+        }
+
+        function backToMain() {
+            document.getElementById('main-page').style.display = 'block';
+            document.getElementById('voting-panel').style.display = 'none';
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('results-panel').style.display = 'none';
+            document.getElementById('voting-section').style.display = 'none';
+            document.getElementById('candidate-management').style.display = 'none';
+            selectedClass = "";
+            selectedCR = "";
+            selectedLR = "";
+        }
+
+        function backToAdmin() {
+            document.getElementById('admin-panel').style.display = 'block';
+            document.getElementById('results-panel').style.display = 'none';
+        }
+
+        function selectClass(className, stream) {
+            selectedClass = className;
+            document.getElementById('selected-class-name').textContent = `Voting for: ${className}`;
+            document.getElementById('voting-section').style.display = 'block';
+            
+            // Populate CR candidates
+            const crContainer = document.getElementById('cr-candidates');
+            crContainer.innerHTML = '';
+            candidates[className].CR.forEach(candidate => {
+                const btn = document.createElement('button');
+                btn.className = 'candidate-btn';
+                btn.textContent = candidate;
+                btn.onclick = () => selectCandidate('CR', candidate, btn);
+                crContainer.appendChild(btn);
+            });
+
+            // Populate LR candidates
+            const lrContainer = document.getElementById('lr-candidates');
+            lrContainer.innerHTML = '';
+            candidates[className].LR.forEach(candidate => {
+                const btn = document.createElement('button');
+                btn.className = 'candidate-btn';
+                btn.textContent = candidate;
+                btn.onclick = () => selectCandidate('LR', candidate, btn);
+                lrContainer.appendChild(btn);
+            });
+        }
+
+        function selectCandidate(position, candidate, btn) {
+            // Remove previous selection
+            const container = position === 'CR' ? document.getElementById('cr-candidates') : document.getElementById('lr-candidates');
+            container.querySelectorAll('.candidate-btn').forEach(b => b.classList.remove('selected'));
+            
+            // Add selection
+            btn.classList.add('selected');
+            
+            if (position === 'CR') {
+                selectedCR = candidate;
+            } else {
+                selectedLR = candidate;
+            }
+        }
+
+        function submitVote() {
+            if (!selectedCR || !selectedLR) {
+                alert('Please select both CR and LR candidates before submitting your vote.');
+                return;
+            }
+
+            // Record votes
+            voteData[selectedClass].CR[selectedCR]++;
+            voteData[selectedClass].LR[selectedLR]++;
+
+            alert(`Vote submitted successfully!\nCR: ${selectedCR}\nLR: ${selectedLR}`);
+            
+            // Reset selections
+            selectedCR = "";
+            selectedLR = "";
+            backToMain();
+        }
+
+        function manageCandidates(className) {
+            managingClass = className;
+            document.getElementById('managing-class-name').textContent = `Managing: ${className}`;
+            document.getElementById('candidate-management').style.display = 'block';
+            
+            updateCandidateList();
+        }
+
+        function updateCandidateList() {
+            const crList = document.getElementById('cr-list');
+            const lrList = document.getElementById('lr-list');
+            
+            crList.innerHTML = '<h6>CR Candidates:</h6>';
+            candidates[managingClass].CR.forEach((candidate, index) => {
+                const div = document.createElement('div');
+                div.className = 'candidate-item';
+                div.innerHTML = `
+                    <span>${candidate} (${voteData[managingClass].CR[candidate]} votes)</span>
+                    <button class="remove-btn" onclick="removeCandidate('CR', ${index})">Remove</button>
+                `;
+                crList.appendChild(div);
+            });
+
+            lrList.innerHTML = '<h6>LR Candidates:</h6>';
+            candidates[managingClass].LR.forEach((candidate, index) => {
+                const div = document.createElement('div');
+                div.className = 'candidate-item';
+                div.innerHTML = `
+                    <span>${candidate} (${voteData[managingClass].LR[candidate]} votes)</span>
+                    <button class="remove-btn" onclick="removeCandidate('LR', ${index})">Remove</button>
+                `;
+                lrList.appendChild(div);
+            });
+        }
+
+        function addCandidate() {
+            const name = document.getElementById('new-candidate-name').value.trim();
+            const position = document.getElementById('candidate-position').value;
+            
+            if (!name) {
+                alert('Please enter a candidate name.');
+                return;
+            }
+
+            candidates[managingClass][position].push(name);
+            voteData[managingClass][position][name] = 0;
+            
+            document.getElementById('new-candidate-name').value = '';
+            updateCandidateList();
+        }
+
+        function removeCandidate(position, index) {
+            const candidate = candidates[managingClass][position][index];
+            delete voteData[managingClass][position][candidate];
+            candidates[managingClass][position].splice(index, 1);
+            updateCandidateList();
+        }
+
+        function resetVotes() {
+            if (confirm(`Are you sure you want to reset all votes for ${managingClass}?`)) {
+                Object.keys(voteData[managingClass].CR).forEach(candidate => {
+                    voteData[managingClass].CR[candidate] = 0;
+                });
+                Object.keys(voteData[managingClass].LR).forEach(candidate => {
+                    voteData[managingClass].LR[candidate] = 0;
+                });
+                updateCandidateList();
+                alert('All votes have been reset for this class.');
+            }
+        }
+
+        function showPasswordPrompt() {
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('password-modal').style.display = 'block';
+        }
+            document.getElementById('overlay').style.display = 'block';
+            document.getElementById('password-modal').style.display = 'block';
+    
+        function closePasswordModal() {
+            document.getElementById('overlay').style.display = 'none';
+            document.getElementById('password-modal').style.display = 'none';
+            document.getElementById('admin-password').value = '';
+        }
+
+        function checkPassword() {
+            const password = document.getElementById('admin-password').value;
+            if (password === RESULTS_PASSWORD) {
+                closePasswordModal();
+                showResults();
+            } else {
+                alert('Incorrect password. Please try again.');
+            }
+        }
+
+        function showResults() {
+            document.getElementById('admin-panel').style.display = 'none';
+            document.getElementById('results-panel').style.display = 'block';
+            
+            // Organize classes by streams
+            const streams = {
+                science: ['Computer Science A', 'Computer Science B', 'Biology A', 'Biology B', 'Hindi IT'],
+                commerce: ['Hindi SP A', 'Hindi SP B', 'IT SP A', 'IT SP B'],
+                arts: ['Arts']
+            };
+
+            // Generate results for each stream
+            Object.keys(streams).forEach(streamName => {
+                const container = document.getElementById(`${streamName}-results`);
+                container.innerHTML = '';
+
+                streams[streamName].forEach(className => {
+                    const classCard = createClassResultCard(className);
+                    container.appendChild(classCard);
+                });
+            });
+        }
+
+        function createClassResultCard(className) {
+            const card = document.createElement('div');
+            card.className = 'class-result-card';
+            
+            // Calculate totals
+            const crVotes = voteData[className].CR;
+            const lrVotes = voteData[className].LR;
+            const totalCRVotes = Object.values(crVotes).reduce((sum, votes) => sum + votes, 0);
+            const totalLRVotes = Object.values(lrVotes).reduce((sum, votes) => sum + votes, 0);
+            
+            // Find winners
+            const crWinner = findWinner(crVotes);
+            const lrWinner = findWinner(lrVotes);
+            
+            card.innerHTML = `
+                <div class="class-name">${className}</div>
+                
+                <div class="position-result">
+                    <div class="position-title">
+                        🎓 Class Representative (CR)
+                    </div>
+                    ${totalCRVotes > 0 ? `
+                        <div class="winner-info">
+                            <span class="winner-name">🏆 ${crWinner.name}</span>
+                            <span class="winner-votes">${crWinner.votes} votes</span>
+                        </div>
+                        <div class="vote-breakdown">
+                            <strong>All CR Votes:</strong><br>
+                            ${Object.entries(crVotes)
+                                .sort(([,a], [,b]) => b - a)
+                                .map(([name, votes]) => `• ${name}: ${votes} vote${votes !== 1 ? 's' : ''}`)
+                                .join('<br>')}
+                        </div>
+                    ` : `
+                        <div class="no-votes">❌ No votes cast yet</div>
+                    `}
+                </div>
+
+                <div class="position-result">
+                    <div class="position-title">
+                        🔬 Lab Representative (LR)
+                    </div>
+                    ${totalLRVotes > 0 ? `
+                        <div class="winner-info">
+                            <span class="winner-name">🏆 ${lrWinner.name}</span>
+                            <span class="winner-votes">${lrWinner.votes} votes</span>
+                        </div>
+                        <div class="vote-breakdown">
+                            <strong>All LR Votes:</strong><br>
+                            ${Object.entries(lrVotes)
+                                .sort(([,a], [,b]) => b - a)
+                                .map(([name, votes]) => `• ${name}: ${votes} vote${votes !== 1 ? 's' : ''}`)
+                                .join('<br>')}
+                        </div>
+                    ` : `
+                        <div class="no-votes">❌ No votes cast yet</div>
+                    `}
+                </div>
+
+                <div class="total-votes">
+                    📊 Total Votes: ${totalCRVotes + totalLRVotes} 
+                    (CR: ${totalCRVotes}, LR: ${totalLRVotes})
+                </div>
+            `;
+            
+            return card;
+        }
+
+        function findWinner(votes) {
+            let maxVotes = -1;
+            let winner = 'No votes yet';
+            
+            for (const [candidate, voteCount] of Object.entries(votes)) {
+                if (voteCount > maxVotes) {
+                    maxVotes = voteCount;
+                    winner = candidate;
+                }
+            }
+            
+            return {
+                name: winner,
+                votes: maxVotes === -1 ? 0 : maxVotes
+            };
+        }
+
+        // Allow Enter key to submit admin login
+        document.getElementById('admin-login-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAdminLogin();
+            }
+        });
+
+        document.getElementById('admin-username').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkAdminLogin();
+            }
+        });
+
+        // Allow Enter key to submit password
+        document.getElementById('admin-password').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                checkPassword();
+            }
+        });
+
+        // Admin login functions
+        function showAdminLoginPrompt() {
+            document.getElementById('admin-login-overlay').style.display = 'block';
+            document.getElementById('admin-login-modal').style.display = 'block';
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-overlay').style.display = 'none';
+            document.getElementById('admin-login-modal').style.display = 'none';
+            document.getElementById('admin-username').value = '';
+            document.getElementById('admin-login-password').value = '';
+        }
+
+        function checkAdminLogin() {
+            const username = document.getElementById('admin-username').value.trim();
+            const password = document.getElementById('admin-login-password').value;
+            
+            if (username === ADMIN_USERNAME && password === ADMIN_PASSWORD_LOGIN) {
+                closeAdminLoginModal();
+                document.getElementById('main-page').style.display = 'none';
+                document.getElementById('admin-panel').style.display = 'block';
+            } else {
+                alert('❌ Invalid credentials! Please check your username and password.');
+                // Clear password field for security
+                document.getElementById('admin-login-password').value = '';
+            }
+        }
+
+        // Close modal when clicking overlay
+        document.getElementById('overlay').addEventListener('click', closePasswordModal);
+        document.getElementById('admin-login-overlay').addEventListener('click', closeAdminLoginModal);
+    </script>
+</body>
+</html>
